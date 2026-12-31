@@ -9,74 +9,276 @@
   <meta name="theme-color" content="#1e3a2f" />
   <title>HRD Canine Training Record — Land (ANSI/ASB Std 076)</title>
   <style>
-    :root {
-      --primary: #1e3a2f;
-      --primary-light: #2d5445;
-      --accent: #2563eb;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --border: #d1d5db;
-      --text: #111827;
-      --muted: #4b5563;
-      --danger: #dc2626;
-      --success: #059669;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-top: calc(56px + var(--safe-top));
-      padding-bottom: calc(80px + var(--safe-bottom));
-      line-height: 1.4;
-    }
-
-    /* Top Header */
-    header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      background: var(--primary);
-      color: #fff;
-      padding: calc(10px + var(--safe-top)) 14px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    button {
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      padding: 8px 12px;
-      cursor: pointer;
-      touch-action: manipulation
+    :root { --primary:#1e3a2f; --accent:#2563eb; --bg:#f3f4f6; --card:#fff; --border:#d1d5db; --text:#111827; --muted:#4b5563; --danger:#dc2626; --safe-top:env(safe-area-inset-top,0px); --safe-bottom:env(safe-area-inset-bottom,0px); }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); padding-top:calc(56px + var(--safe-top)); padding-bottom:calc(80px + var(--safe-bottom)); line-height:1.4; }
+    header { position:fixed; top:0; left:0; right:0; z-index:100; background:var(--primary); color:#fff; padding:calc(10px + var(--safe-top)) 14px 10px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    header h1 { margin:0; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .header-actions { display:flex; gap:6px; }
+    button { font-family:inherit; font-size:14px; font-weight:600; border-radius:8px; border:1px solid transparent; padding:8px 12px; cursor:pointer; touch-action:manipulation; }
+    .btn-header { background:rgba(255,255,255,.16); color:#fff; border-color:rgba(255,255,255,.28); padding:6px 10px; font-size:13px; }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .btn-accent { background:var(--accent); color:#fff; }
+    .btn-outline { background:#fff; color:var(--text); border-color:var(--border); }
+    .btn-danger { background:#fee2e2; color:var(--danger); border-color:#fecaca; }
+    #status-banner { display:none; margin:10px 12px 0; padding:10px 12px; border-radius:8px; font-size:13px; font-weight:500; background:#dbeafe; color:#1e40af; }
+    #status-banner.error { background:#fee2e2; color:#991b1b; }
+    #status-banner.success { background:#d1fae5; color:#065f46; }
+    .container { max-width:820px; margin:0 auto; padding:12px; }
+    .view { display:none; } .view.active { display:block; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px; }
+    .card-title { margin:0 0 10px; font-size:16px; color:var(--primary); border-bottom:1px solid #e5e7eb; padding-bottom:6px; display:flex; justify-content:space-between; align-items:center; }
+    .grid { display:grid; grid-template-columns:1fr; gap:10px; }
+    @media (min-width:600px){ .grid-2{grid-template-columns:1fr 1fr;} .grid-3{grid-template-columns:1fr 1fr 1fr;} .grid-4{grid-template-columns:1fr 1fr 1fr 1fr;} }
+    .field { display:flex; flex-direction:column; gap:4px; }
+    label { font-size:12px; font-weight:600; color:#374151; }
+    input,select,textarea { width:100%; font-size:16px; font-family:inherit; padding:9px 10px; border:1px solid var(--border); border-radius:8px; background:#fff; color:var(--text); }
+    textarea { min-height:68px; resize:vertical; }
+    .check-group { display:flex; flex-wrap:wrap; gap:8px; }
+    .check-pill { display:inline-flex; align-items:center; gap:6px; background:#f9fafb; border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:14px; }
+    .check-pill input { width:18px; height:18px; accent-color:var(--primary); margin:0; }
+    .aid-item { border:1px solid #cbd5e1; background:#f8fafc; border-radius:10px; padding:12px; margin-bottom:10px; }
+    .aid-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-weight:700; color:var(--primary); }
+    nav.bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:100; background:#fff; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(3,1fr); padding-bottom:var(--safe-bottom); }
+    .nav-btn { background:transparent; border:none; border-radius:0; padding:10px 4px; font-size:12px; color:var(--muted); }
+    .nav-btn.active { color:var(--primary); font-weight:700; border-top:3px solid var(--primary); }
+    .log-card { border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; background:#fff; }
+    .log-card-top { display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; }
+    .log-title { font-weight:700; color:var(--primary); }
+    .log-actions { display:flex; flex-wrap:wrap; gap:6px; }
+    .modal-backdrop { display:none; position:fixed; inset:0; background:rgba(17,24,39,.6); z-index:200; padding:16px; overflow-y:auto; align-items:center; justify-content:center; }
+    .modal-backdrop.open { display:flex; }
+    .modal { background:#fff; border-radius:14px; max-width:520px; width:100%; padding:18px; max-height:90vh; overflow-y:auto; }
+    .action-stack { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+    .report-sheet { background:#fff; border:1px solid #9ca3af; padding:16px; margin-bottom:16px; font-size:12px; }
+    .report-header { border-bottom:2px solid var(--primary); padding-bottom:6px; margin-bottom:10px; display:flex; justify-content:space-between; }
+    .report-table { width:100%; border-collapse:collapse; margin-bottom:8px; }
+    .report-table th,.report-table td { border:1px solid #9ca3af; padding:5px 6px; text-align:left; vertical-align:top; }
+    .report-table th { background:#f3f4f6; width:24%; }
+    @media print { body{padding:0;background:#fff;} header,nav.bottom-nav,.no-print,#status-banner{display:none!important;} .view{display:none!important;} #view-export{display:block!important;} .report-sheet{border:none;page-break-after:always;} }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>HRD Canine Training Log</h1>
+    <div class="header-actions">
+      <button type="button" class="btn-header" data-action="load-sample">Sample</button>
+      <button type="button" class="btn-header" data-action="open-modal" data-target="modal-drive">Drive</button>
+      <button type="button" class="btn-header" data-action="open-modal" data-target="modal-install">Install</button>
+    </div>
+  </header>
+  <div id="status-banner" role="status"></div>
+  <main class="container">
+    <section id="view-form" class="view active">
+      <div class="card">
+        <h2 class="card-title">1. Record Identification</h2>
+        <div class="grid grid-4">
+          <div class="field"><label for="recordNo">Record no.</label><input type="text" id="recordNo" /></div>
+          <div class="field"><label for="sessionDate">Date (9.7f)</label><input type="date" id="sessionDate" /></div>
+          <div class="field"><label for="startTime">Start time (9.7f)</label><input type="time" id="startTime" /></div>
+          <div class="field"><label for="endTime">End time</label><input type="time" id="endTime" /></div>
+        </div>
+        <div class="grid grid-3" style="margin-top:10px;">
+          <div class="field"><label for="totalLength">Total length (9.7f)</label><input type="text" id="totalLength" /></div>
+          <div class="field"><label for="standardGuideline">Standard</label><input type="text" id="standardGuideline" value="ANSI/ASB Std 076 (land HRD)" /></div>
+          <div class="field"><label for="recordPreparedBy">Prepared by</label><input type="text" id="recordPreparedBy" /></div>
+        </div>
+        <div class="grid grid-2" style="margin-top:10px;">
+          <div class="field"><label>Record type</label><div class="check-group">
+            <label class="check-pill"><input type="checkbox" name="recordType" value="Training" checked /> Training</label>
+            <label class="check-pill"><input type="checkbox" name="recordType" value="Maintenance / proficiency" /> Maintenance</label>
+            <label class="check-pill"><input type="checkbox" name="recordType" value="Certification prep" /> Cert prep</label>
+            <label class="check-pill"><input type="checkbox" name="recordType" value="Evaluation" /> Evaluation</label>
+          </div></div>
+          <div class="field"><label for="dateCompleted">Date completed</label><input type="date" id="dateCompleted" /></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">2. Team and Personnel</h2>
+        <div class="grid grid-3">
+          <div class="field"><label for="handlerName">Handler (9.7a)</label><input type="text" id="handlerName" /></div>
+          <div class="field"><label for="canineName">Canine name (9.7a)</label><input type="text" id="canineName" /></div>
+          <div class="field"><label for="canineDesc">Breed/sex/age (9.7b)</label><input type="text" id="canineDesc" /></div>
+        </div>
+        <div class="grid grid-3" style="margin-top:10px;">
+          <div class="field"><label for="disciplineStatus">Status</label><input type="text" id="disciplineStatus" /></div>
+          <div class="field"><label for="teamOrg">Team org (9.7c)</label><input type="text" id="teamOrg" /></div>
+          <div class="field"><label for="trainingOrg">Training org (9.7d)</label><input type="text" id="trainingOrg" /></div>
+        </div>
+        <div class="grid grid-3" style="margin-top:10px;">
+          <div class="field"><label for="trainerEvaluator">Trainer (9.7e)</label><input type="text" id="trainerEvaluator" /></div>
+          <div class="field"><label for="sourcePlacer">Placer (9.7e)</label><input type="text" id="sourcePlacer" /></div>
+          <div class="field"><label for="supervisionStatus">Supervision (7.3)</label><input type="text" id="supervisionStatus" /></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label for="otherParticipants">Other participants (9.7e)</label><textarea id="otherParticipants"></textarea></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">3. Location and Readiness</h2>
+        <div class="grid grid-2">
+          <div class="field"><label for="locationName">Location (9.7k)</label><input type="text" id="locationName" /></div>
+          <div class="field"><label for="gpsRef">GPS / map ref</label><div style="display:flex;gap:6px;"><input type="text" id="gpsRef" /><button type="button" class="btn-outline" data-action="get-gps">GPS</button></div></div>
+        </div>
+        <div class="grid grid-3" style="margin-top:10px;">
+          <div class="field"><label for="actualSearchTime">Search time</label><input type="text" id="actualSearchTime" /></div>
+          <div class="field"><label for="monthlyHours">Monthly hours (7.4)</label><input type="text" id="monthlyHours" /></div>
+          <div class="field"><label for="canineHealth">Canine health</label><input type="text" id="canineHealth" /></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label for="ppePrecautions">PPE &amp; biohazard</label><textarea id="ppePrecautions"></textarea></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">4. Objectives and Design</h2>
+        <div class="field"><label for="primaryObjective">Primary objective</label><textarea id="primaryObjective"></textarea></div>
+        <div class="field" style="margin-top:10px;"><label for="secondaryObjectives">Secondary objectives</label><textarea id="secondaryObjectives"></textarea></div>
+        <div class="field" style="margin-top:10px;"><label>Training stage</label><div class="check-group">
+          <label class="check-pill"><input type="checkbox" name="trainingStage" value="Imprint" /> Imprint</label>
+          <label class="check-pill"><input type="checkbox" name="trainingStage" value="Search development" /> Search dev</label>
+          <label class="check-pill"><input type="checkbox" name="trainingStage" value="Proofing" /> Proofing</label>
+          <label class="check-pill"><input type="checkbox" name="trainingStage" value="Maintenance" /> Maintenance</label>
+        </div></div>
+        <div class="field" style="margin-top:10px;"><label>Training design (9.7i)</label><div class="check-group">
+          <label class="check-pill"><input type="checkbox" name="trainingDesign" value="Known to handler" /> Known</label>
+          <label class="check-pill"><input type="checkbox" name="trainingDesign" value="Single blind" /> Single blind</label>
+          <label class="check-pill"><input type="checkbox" name="trainingDesign" value="Double blind" /> Double blind</label>
+          <label class="check-pill"><input type="checkbox" name="trainingDesign" value="Blank search, no target (3.8)" /> Blank</label>
+        </div></div>
+        <div class="grid grid-4" style="margin-top:10px;">
+          <div class="field"><label for="finalResponse">Response (9.7g)</label><input type="text" id="finalResponse" /></div>
+          <div class="field"><label for="searchCue">Cue</label><input type="text" id="searchCue" /></div>
+          <div class="field"><label for="rewardDelivery">Reward</label><input type="text" id="rewardDelivery" /></div>
+          <div class="field"><label for="lineStatus">Line</label><input type="text" id="lineStatus" /></div>
+        </div>
+        <div style="margin-top:10px;"><label class="check-pill"><input type="checkbox" id="exercisesCurrent" checked /> Exercises current</label></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title"><span>5. Training Aids</span><button type="button" class="btn-outline" data-action="add-aid" style="padding:5px 10px;font-size:13px;">+ Add Aid</button></h2>
+        <div id="aids-container"></div>
+        <div class="grid grid-2" style="margin-top:10px;">
+          <div class="field"><label for="aidOwner">Custodian</label><input type="text" id="aidOwner" /></div>
+          <div class="field"><label for="chainOfCustody">Chain of custody</label><input type="text" id="chainOfCustody" /></div>
+          <div class="field"><label for="aidLabelsChecked">Labels checked</label><input type="text" id="aidLabelsChecked" /></div>
+          <div class="field"><label for="aidRetrieved">Retrieved</label><input type="text" id="aidRetrieved" /></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label for="contaminationControls">Contamination controls</label><textarea id="contaminationControls"></textarea></div>
+        <div class="grid grid-2" style="margin-top:10px;">
+          <div class="field"><label for="distractors">Distractors (9.7o)</label><input type="text" id="distractors" /></div>
+          <div class="field"><label for="falseHoles">False holes</label><input type="text" id="falseHoles" /></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label for="areaHistory">Area history</label><input type="text" id="areaHistory" /></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">6. Conditions</h2>
+        <div class="grid grid-3">
+          <div class="field"><label for="searchType">Search type (9.7j)</label><input type="text" id="searchType" /></div>
+          <div class="field"><label for="environment">Environment (9.7k)</label><input type="text" id="environment" /></div>
+          <div class="field"><label for="searchDimensions">Size (9.7j)</label><input type="text" id="searchDimensions" /></div>
+        </div>
+        <div class="grid grid-4" style="margin-top:10px;">
+          <div class="field"><label for="tempF">Temp °F (9.7k)</label><input type="text" id="tempF" /></div>
+          <div class="field"><label for="humidityPct">Humidity (9.7k)</label><input type="text" id="humidityPct" /></div>
+          <div class="field"><label for="cloudCover">Cloud/sun (9.7k)</label><input type="text" id="cloudCover" /></div>
+          <div class="field"><label for="windSpeedDir">Wind (9.7k)</label><input type="text" id="windSpeedDir" /></div>
+        </div>
+        <div class="field" style="margin-top:10px;"><label for="orgOtherInfo">Other org info (9.7r)</label><textarea id="orgOtherInfo"></textarea></div>
+      </div>
+      <div class="card">
+        <div class="grid grid-2">
+          <button type="button" class="btn-primary" data-action="save-log">Save Session Log</button>
+          <button type="button" class="btn-accent" data-action="open-modal" data-target="modal-drive">Save to Drive ("HRD Logs")</button>
+        </div>
+        <div class="grid grid-2" style="margin-top:8px;">
+          <button type="button" class="btn-outline" data-action="switch-view" data-view="export">Preview Report</button>
+          <button type="button" class="btn-danger" data-action="clear-form">Clear Form</button>
+        </div>
+      </div>
+    </section>
+    <section id="view-logs" class="view">
+      <div class="card">
+        <h2 class="card-title"><span>Saved Logs (<span id="log-count">0</span>)</span><button type="button" class="btn-outline" data-action="export-json" style="padding:5px 10px;font-size:13px;">Backup JSON</button></h2>
+        <input type="text" id="searchLogs" placeholder="Filter logs..." style="margin-bottom:10px;" />
+        <div id="logs-list"></div>
+      </div>
+    </section>
+    <section id="view-export" class="view">
+      <div class="card no-print">
+        <h2 class="card-title">Export / Print</h2>
+        <div class="grid grid-3">
+          <button type="button" class="btn-primary" data-action="print-report">Print / PDF</button>
+          <button type="button" class="btn-accent" data-action="share-html-report">Share HTML</button>
+          <button type="button" class="btn-outline" data-action="export-csv">Export CSV</button>
+        </div>
+      </div>
+      <div id="printable-report"></div>
+    </section>
+  </main>
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-action="switch-view" data-view="form">Log Form</button>
+    <button type="button" class="nav-btn" data-action="switch-view" data-view="logs">Saved Logs</button>
+    <button type="button" class="nav-btn" data-action="switch-view" data-view="export">Export / Print</button>
+  </nav>
+  <div id="modal-drive" class="modal-backdrop">
+    <div class="modal">
+      <h2>Save to Google Drive ("HRD Logs")</h2>
+      <div class="field"><label for="driveFolderTarget">Folder Name or URL</label><input type="text" id="driveFolderTarget" value="HRD Logs" /></div>
+      <div class="action-stack">
+        <button type="button" class="btn-primary" data-action="share-html-report">Send 2-Page Form to Drive</button>
+        <button type="button" class="btn-outline" data-action="export-csv">Send CSV to Drive</button>
+        <button type="button" class="btn-outline" data-action="export-json">Send JSON to Drive</button>
+      </div>
+      <div class="field" style="margin-top:12px;"><label for="googleClientId">Google OAuth Client ID (Optional)</label><input type="text" id="googleClientId" /></div>
+      <div class="action-stack">
+        <button type="button" class="btn-accent" data-action="direct-drive-upload">Upload to "HRD Logs"</button>
+        <button type="button" class="btn-outline" data-action="close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+  <div id="modal-install" class="modal-backdrop">
+    <div class="modal">
+      <h2>Add to iPhone Home Screen</h2>
+      <ol><li>Open in <strong>Safari</strong>.</li><li>Tap <strong>Share (&uarr;) &rarr; Add to Home Screen</strong>.</li></ol>
+      <div class="action-stack">
+        <button type="button" class="btn-primary" data-action="copy-current-url">Copy URL</button>
+        <button type="button" class="btn-outline" data-action="close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+  <div id="modal-copy" class="modal-backdrop">
+    <div class="modal">
+      <h2 id="copy-modal-title">Export</h2>
+      <textarea id="copy-modal-text" style="min-height:180px;font-family:monospace;font-size:12px;"></textarea>
+      <div class="action-stack">
+        <button type="button" class="btn-primary" data-action="copy-modal-textarea">Copy</button>
+        <button type="button" class="btn-outline" data-action="close-modal">Close</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      "use strict";
+      const LOG_KEY="hrd_k9_logs_v2", SET_KEY="hrd_k9_settings_v2";
+      let memLogs=[], memSet={folderTarget:"HRD Logs",clientId:""}, okLS=true;
+      try{localStorage.setItem("_t","1");localStorage.removeItem("_t");}catch(e){okLS=false;}
+      const esc=s=>String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+      function showStatus(m,t){const b=document.getElementById("status-banner");b.textContent=m;b.className=t||"";b.style.display="block";clearTimeout(b._t);b._t=setTimeout(()=>b.style.display="none",5000);}
+      const loadLogs=()=>{if(!okLS)return memLogs;try{return JSON.parse(localStorage.getItem(LOG_KEY)||"[]");}catch(e){return memLogs;}};
+      const saveLogs=l=>{memLogs=l;if(okLS)try{localStorage.setItem(LOG_KEY,JSON.stringify(l));}catch(e){}};
+      const loadSet=()=>{if(!okLS)return memSet;try{return Object.assign({},memSet,JSON.parse(localStorage.getItem(SET_KEY)||"{}"));}catch(e){return memSet;}};
+      const saveSet=s=>{memSet=s;if(okLS)try{localStorage.setItem(SET_KEY,JSON.stringify(s));}catch(e){}};
+      const fields=["recordNo","sessionDate","startTime","endTime","totalLength","standardGuideline","recordPreparedBy","dateCompleted","handlerName","canineName","canineDesc","disciplineStatus","teamOrg","trainingOrg","trainerEvaluator","sourcePlacer","supervisionStatus","otherParticipants","locationName","gpsRef","actualSearchTime","monthlyHours","canineHealth","ppePrecautions","primaryObjective","secondaryObjectives","finalResponse","searchCue","rewardDelivery","lineStatus","aidOwner","chainOfCustody","aidLabelsChecked","aidRetrieved","contaminationControls","distractors","falseHoles","areaHistory","searchType","environment","searchDimensions","tempF","humidityPct","cloudCover","windSpeedDir","orgOtherInfo"];
+      function renumber(){document.querySelectorAll("#aids-container .aid-item").forEach((el,i)=>el.querySelector(".aid-header span").textContent="Training Aid #"+(i+1));}
+      function addAid(d){d=d||{};const el=document.createElement("div");el.className="aid-item";el.innerHTML='<div class="aid-header"><span>Aid</span><button type="button" class="btn-danger" data-action="remove-aid" style="padding:4px 8px;font-size:12px;">Remove</button></div><div class="grid grid-4"><div class="field"><label>ID</label><input class="aid-id" value="'+esc(d.id)+'"></div><div class="field"><label>Type</label><input class="aid-type" value="'+esc(d.type)+'"></div><div class="field"><label>Amount</label><input class="aid-amount" value="'+esc(d.amount)+'"></div><div class="field"><label>Set</label><input type="time" class="aid-settime" value="'+esc(d.setTime)+'"></div></div><div class="grid grid-3" style="margin-top:8px;"><div class="field"><label>Containment</label><input class="aid-containment" value="'+esc(d.containment)+'"></div><div class="field"><label>Location</label><input class="aid-location" value="'+esc(d.location)+'"></div><div class="field"><label>Concealment</label><input class="aid-concealment" value="'+esc(d.concealment)+'"></div></div>';document.getElementById("aids-container").appendChild(el);renumber();}
+      const getChk=n=>[...document.querySelectorAll('input[name="'+n+'"]:checked')].map(b=>b.value);
+      const setChk=(n,v)=>document.querySelectorAll('input[name="'+n+'"]').forEach(b=>b.checked=(v||[]).includes(b.value));
+      function collect(){const aids=[...document.querySelectorAll("#aids-container .aid-item")].map(el=>({id:el.querySelector(".aid-id").value.trim(),type:el.querySelector(".aid-type").value.trim(),amount:el.querySelector(".aid-amount").value.trim(),containment:el.querySelector(".aid-containment").value.trim(),location:el.querySelector(".aid-location").value.trim(),concealment:el.querySelector(".aid-concealment").value.trim(),setTime:el.querySelector(".aid-settime").value}));const o={id:"log_"+Date.now(),aids};fields.forEach(k=>{const n=document.getElementById(k);if(n)o[k]=n.value.trim();});o.recordType=getChk("recordType");o.trainingStage=getChk("trainingStage");o.trainingDesign=getChk("trainingDesign");o.exercisesCurrent=document.getElementById("exercisesCurrent").checked;return o;}
+      function populate(d){fields.forEach(k=>{const n=document.getElementById(k);if(n)n.value=d[k]||"";});document.getElementById("standardGuideline").value=d.standardGuideline||"ANSI/ASB Std 076 (land HRD)";setChk("recordType",d.recordType||["Training"]);setChk("trainingStage",d.trainingStage||[]);setChk("trainingDesign",d.trainingDesign||[]);document.getElementById("exercisesCurrent").checked=d.exercisesCurrent!==false;const c=document.getElementById("aids-container");c.innerHTML="";(d.aids&&d.aids.length?d.aids:[{}]).forEach(addAid);}
+      function buildReport(d){const rows=(d.aids&&d.aids.length?d.aids:[{}]).map(a=>'<tr><td>'+esc(a.id)+'</td><td>'+esc(a.type)+'</td><td>'+esc(a.amount)+'</td><td>'+esc(a.containment)+'</td><td>'+esc(a.location)+'</td><td>'+esc(a.concealment)+'</td><td>'+esc(a.setTime)+'</td></tr>').join("");return '<div class="report-sheet"><div class="report-header"><h3>HRD Canine Training Record — Land</h3><span>Page 1 of 2</span></div><table class="report-table"><tr><th>Record</th><td>'+esc(d.recordNo)+'</td><th>Date</th><td>'+esc(d.sessionDate)+'</td></tr><tr><th>Handler</th><td>'+esc(d.handlerName)+'</td><th>Canine</th><td>'+esc(d.canineName)+'</td></tr><tr><th>Location</th><td>'+esc(d.locationName)+'</td><th>GPS</th><td>'+esc(d.gpsRef)+'</td></tr><tr><th>Objective</th><td colspan="3">'+esc(d.primaryObjective)+'</td></tr></table></div><div class="report-sheet"><div class="report-header"><h3>Aids &amp; Conditions</h3><span>Page 2 of 2</span></div><table class="report-table"><thead><tr><th>ID</th><th>Type</th><th>Amt</th><th>Container</th><th>Loc</th><th>Cover</th><th>Set</th></tr></thead><tbody>'+rows+'</tbody></table><table class="report-table"><tr><th>Conditions</th><td>'+esc([d.environment,d.tempF,d.humidityPct,d.windSpeedDir].filter(Boolean).join(" • "))+'</td></tr></table></div>';}
+      function renderLogs(){const logs=loadLogs(),q=(document.getElementById("searchLogs").value||"").toLowerCase();document.getElementById("log-count").textContent=logs.length;const f=logs.filter(l=>[l.recordNo,l.sessionDate,l.handlerName,l.canineName,l.locationName].join(" ").toLowerCase().includes(q));document.getElementById("logs-list").innerHTML=f.length?f.map(l=>'<div class="log-card"><div class="log-card-top"><div class="log-title">'+esc(l.recordNo||"Log")+' — '+esc(l.canineName||"K9")+'</div><span>'+esc(l.sessionDate||"")+'</span></div><div class="log-actions"><button type="button" class="btn-primary" data-action="load-log" data-id="'+esc(l.id)+'">Open</button><button type="button" class="btn-danger" data-action="delete-log" data-id="'+esc(l.id)+'">Delete</button></div></div>').join(""):"<p>No saved logs.</p>";}
+      function switchView(v){document.querySelectorAll(".view").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.remove("active"));document.getElementById("view-"+v).classList.add("active");document.querySelector('.nav-btn[data-view="'+v+'"]').classList.add("active");if(v==="logs")renderLogs();if(v==="export")document.getElementById("printable-report").innerHTML=buildReport(collect());}
+      function shareFile(name,content,type){const folder=(document.getElementById("driveFolderTarget").value||"HRD Logs").trim();try{const file=new File([new Blob([content],{type})],name,{type});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name,text:'Save to Google Drive: "'+folder+'"'}).catch(()=>{});return;}const u=URL.createObjectURL(file),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);showStatus('Downloaded '+name+' for "'+folder+'".',"success");}catch(e){document.getElementById("copy-modal-title").textContent=name;document.getElementById("copy-modal-text").value=content;document.getElementById("modal-copy").classList.add("open");}}
+      document.addEventListener("click",ev=>{const btn=ev.target.closest("[data-action]");if(!btn){if(ev.target.classList.contains("modal-backdrop"))document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));return;}const a=btn.getAttribute("data-action");if(a==="switch-view")switchView(btn.getAttribute("data-view"));else if(a==="open-modal")document.getElementById(btn.getAttribute("data-target")).classList.add("open");else if(a==="close-modal")document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));else if(a==="add-aid")addAid({});else if(a==="remove-aid"){const c=document.getElementById("aids-container");if(c.children.length>1){btn.closest(".aid-item").remove();renumber();}}else if(a==="load-sample"){populate({recordNo:"27-0412-01",sessionDate:"2027-04-12",startTime:"08:10",endTime:"10:05",totalLength:"115 min",recordPreparedBy:"Jordan Reyes",dateCompleted:"2027-04-12",handlerName:"Jordan Reyes",canineName:"Juno",canineDesc:"Belgian Malinois, female, 3 yr",teamOrg:"High Plains Search Dogs",trainerEvaluator:"Dana Whitfield",locationName:"Cottonwood Draw",gpsRef:"41.2203, -105.8811",primaryObjective:"Blind area search, 150x150 ft",trainingStage:["Proofing"],trainingDesign:["Single blind"],finalResponse:"Down",aids:[{id:"A-07",type:"Human bone fragment",amount:"~15 g",containment:"Vented steel tube",location:"Box 4 of 6",concealment:"Inside box",setTime:"07:50"}],contaminationControls:"Separate gloves per aid",environment:"Open grassland",tempF:"48 °F",humidityPct:"55 %",windSpeedDir:"6-9 mph SW"});showStatus("Loaded sample record.","success");}else if(a==="get-gps"){navigator.geolocation&&navigator.geolocation.getCurrentPosition(p=>{document.getElementById("gpsRef").value=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5);showStatus("GPS updated.","success");},e=>showStatus(e.message,"error"));}else if(a==="save-log"){const l=loadLogs();l.unshift(collect());saveLogs(l);showStatus("Saved log.","success");}else if(a==="clear-form"){const t=new Date().toISOString().slice(0,10);populate({sessionDate:t,dateCompleted:t,aids:[{}]});}else if(a==="load-log"){const found=loadLogs().find(x=>x.id===btn.getAttribute("data-id"));if(found){populate(found);switchView("form");}}else if(a==="delete-log"){saveLogs(loadLogs().filter(x=>x.id!==btn.getAttribute("data-id")));renderLogs();}else if(a==="print-report"){document.getElementById("printable-report").innerHTML=buildReport(collect());window.print();}else if(a==="share-html-report"||a==="direct-drive-upload"){const d=collect();saveSet({folderTarget:document.getElementById("driveFolderTarget").value||"HRD Logs",clientId:document.getElementById("googleClientId").value||""});document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));shareFile("HRD_Log_"+(d.recordNo||"session")+".html",buildReport(d),"text/html");}else if(a==="export-csv"){const logs=loadLogs(),list=logs.length?logs:[collect()];document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));shareFile("HRD_Logbook.csv",["RecordNo,Date,Handler,Canine,Location"].concat(list.map(l=>[l.recordNo,l.sessionDate,l.handlerName,l.canineName,l.locationName].map(v=>'"'+String(v||"").replace(/"/g,'""')+'"').join(","))).join("\n"),"text/csv");}else if(a==="export-json"){const logs=loadLogs();document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));shareFile("HRD_Logs_Backup.json",JSON.stringify(logs.length?logs:[collect()],null,2),"application/json");}else if(a==="copy-current-url"){navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(location.href).then(()=>showStatus("URL copied.","success")):null;}else if(a==="copy-modal-textarea"){const ta=document.getElementById("copy-modal-text");ta.select();try{document.execCommand("copy");showStatus("Copied.","success");}catch(e){}}});
+      document.getElementById("searchLogs").addEventListener("input",renderLogs);
+      const s=loadSet();document.getElementById("driveFolderTarget").value=s.folderTarget||"HRD Logs";document.getElementById("googleClientId").value=s.clientId||"";
+      const today=new Date().toISOString().slice(0,10);document.getElementById("sessionDate").value=today;document.getElementById("dateCompleted").value=today;addAid({});
+    })();
+  </script>
+</body>
+</html>
